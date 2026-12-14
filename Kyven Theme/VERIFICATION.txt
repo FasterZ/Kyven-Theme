@@ -1,0 +1,43 @@
+Kyven 1.4.1 - authentication fixes and registration/Discord options
+Package date: 14 December 2026
+Source theme snapshot: 5 November 2026
+
+RELEASE PIN
+PASS: official Pterodactyl Panel v1.15.3 release asset was downloaded successfully.
+PASS: panel.tar.gz SHA-256 verified as 0d15913f352ff66c050a81487c2c4cf9790a23dba12fd64cc9d3fec4ded68935.
+PASS: installer and UPSTREAM.json still pin Panel 1.15.3 and that digest.
+PASS: theme compatibility checks and payload/config/app.php declare Panel 1.15.3.
+Official Wings 1.13.4 amd64/arm64 release digests remain pinned in scripts/install-wings.sh and UPSTREAM.json.
+
+PACKAGE INTEGRITY
+PASS: 2,399 payload files are hashed and match package-manifest.json.
+PASS: 2,413 internal SHA256SUMS entries check with zero mismatches.
+PASS: all 27 compiled frontend manifest entries exist; all SRI hashes match.
+PASS: root PACKAGE.sha256 checks pass for the archive and installer helpers.
+PASS: payload-files.txt matches the payload tree; all 71 changed-backend-files.txt paths exist.
+PASS: archive has no absolute/traversal paths or node_modules directory.
+PASS: no .env, SQL dump, PEM/private-key file or private-key marker is included in the payload.
+
+AUTH PATCH
+- Login now uses the official 1.15.3 React API client contract: CSRF cookie, reCAPTCHA token, `complete`/`confirmation_token` and the session-backed 2FA checkpoint.
+- Forgot-password and reset links now mount the React authentication router instead of the former standalone login view.
+- Registration uses a throttled `/auth/register` endpoint with the panel reCAPTCHA middleware when enabled, plus Pterodactyl's native UserCreationService, which generates a password reset/setup email. Public registration is enabled by default and can be disabled with KYVEN_AUTH_REGISTRATION_ENABLED=false.
+- Discord OAuth is optional, state-checked and disabled until configured. It requires a verified Discord email matching an existing panel account and preserves panel 2FA; it does not create accounts.
+
+AUTOMATED CHECKS RUN
+PASS: TypeScript `yarn tsc` under Node 22.24.0.
+PASS: production Webpack build completed and emitted the refreshed frontend manifest/SRI. To fit the packaging sandbox's memory limit, the successful build used temporary cache-disabled and single-process minifier settings; the shipped webpack.config.js retains its normal settings. Webpack reported 9 selector warnings from the existing motion-polish.css rules, plus stale Browserslist/Tailwind notices; there were no build errors.
+PASS: Bash syntax checks for installer/test scripts.
+PASS: tests/menu.sh, tests/ui.sh, tests/platform.sh, tests/password.sh and tests/public-check.sh.
+PASS: independent package hash, asset-integrity and archive path checks.
+PASS: external PHP parser accepted the five new PHP config/controller/provider/route files.
+
+NOT RUN / LIMITS
+NOT RUN: PHP `-l`, Laravel boot, installed-panel verification, database migration or login/registration runtime tests; PHP CLI is not installed in this environment. The external PHP parser check is not a substitute for those checks.
+NOT RUN: tests/configuration.py because its PHP subprocess could not start without PHP CLI.
+NOT PASS: Jest test command (7 suites passed; 8 could not load/failed because the resolved @babel/core is 7.18.5 while @babel/plugin-syntax-import-attributes requires Babel 7.22 or later). This dependency/test mismatch predates the auth changes; no auth-specific tests are present.
+NOT RUN: ESLint; the repository has no ESLint configuration file.
+NOT RUN: live Discord OAuth; real Discord application credentials and an exact HTTPS callback URL are required.
+NOT RUN: full fresh-VPS installation or live browser verification.
+
+Review the destination panel's custom modifications before applying the overlay. Configure SMTP for registration and password-reset mail. Configure the Discord Developer Portal redirect URL and KYVEN_DISCORD_* values in the panel .env before enabling Discord sign-in; keep the client secret private.
