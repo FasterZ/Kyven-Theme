@@ -1,0 +1,13 @@
+name: KyvenUtilsBridge
+version: 1.0.0
+main: kyven.KyvenUtilsBridge
+api-version: '1.20'
+author: Kyven
+description: Real player snapshots, console controls and loaded-chunk world maps for Kyven.
+commands:
+  kyvenutils:
+    description: Console-only Kyven bridge command
+    permission: kyvenutils.console
+permissions:
+  kyvenutils.console:
+    default: op

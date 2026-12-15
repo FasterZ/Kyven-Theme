@@ -1,0 +1,52 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PTERODACTYL PANEL - PTERODACTYL.IO",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-11-05T19:36:44+05:30",
+    "name": "MongoDB 8",
+    "author": "kyven@example.invalid",
+    "description": "MongoDB Server is a general purpose, document-based, distributed database built for modern application developers and for the cloud era.",
+    "features": [],
+    "docker_images": {
+        "MongoDB_8": "ghcr.io/ptero-eggs/yolks:mongodb_8"
+    },
+    "file_denylist": [],
+    "startup": "mongod --auth --fork --dbpath /home/container/mongodb/ --port \"${SERVER_PORT}\" --bind_ip 0.0.0.0 --logpath /home/container/logs/mongo.log -f /home/container/mongod.conf && { until nc -z -w5 127.0.0.1 \"${SERVER_PORT}\"; do sleep 1; done; mongosh --username \"${MONGO_USER}\" --password \"${MONGO_USER_PASS}\" --authenticationDatabase admin --host \"127.0.0.1:${SERVER_PORT}\"; mongosh --username \"${MONGO_USER}\" --password \"${MONGO_USER_PASS}\" --authenticationDatabase admin --host \"127.0.0.1:${SERVER_PORT}\" --eval \"db.getSiblingDB('admin').shutdownServer()\"; }",
+    "config": {
+        "files": "{}",
+        "startup": "{\r\n    \"done\": \"child process started successfully\"\r\n}",
+        "logs": "{}",
+        "stop": "exit"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/bash\nset -euo pipefail\ncd /mnt/server\nmkdir -p mongodb logs\ncat > mongod.conf <<'YAML'\nstorage:\n  dbPath: /home/container/mongodb\nnet:\n  bindIp: 0.0.0.0\nsecurity:\n  authorization: enabled\nYAML\nmongod --port 27017 --bind_ip 127.0.0.1 --dbpath /mnt/server/mongodb --logpath /mnt/server/logs/mongo-install.log --fork\nmongosh --host 127.0.0.1:27017 --quiet --eval 'const a=db.getSiblingDB(\"admin\");const u=process.env.MONGO_USER;const p=process.env.MONGO_USER_PASS;if(!u || !p || p.length<16)throw new Error(\"Set MongoDB username and a password of at least 16 characters\");if(a.getUser(u)){a.updateUser(u,{pwd:p,roles:[\"root\"]});}else{a.createUser({user:u,pwd:p,roles:[\"root\"]});}'\nmongosh --host 127.0.0.1:27017 --quiet --eval 'db.getSiblingDB(\"admin\").shutdownServer()'\necho \"MongoDB installation completed with authentication enabled.\"\n",
+            "container": "mongo:8-noble",
+            "entrypoint": "bash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Mongo Admin Username",
+            "description": "The MongoDB Admin user",
+            "env_variable": "MONGO_USER",
+            "default_value": "admin",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string",
+            "field_type": "text"
+        },
+        {
+            "name": "Mongo Admin Password",
+            "description": "",
+            "env_variable": "MONGO_USER_PASS",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|min:16|max:128",
+            "field_type": "text"
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+/* Banner labels inherit the artwork, retaining badge geometry and text contrast. */
+.bh-app .bh-server-heading :is(.bh-runtime-line>span,.bh-ip-badge,.bh-ip-badge:hover,.bh-status,.bh-server-identity h1,.bh-eyebrow){background:transparent!important;border-color:transparent!important;box-shadow:none!important;outline:none;text-shadow:0 1px 3px #0009}
+.bh-app .bh-server-heading .bh-ip-badge:focus-visible{outline:none!important;text-decoration:underline;text-underline-offset:4px}
+/* Motion only: no layout, theme colours or event handling changes. */
+@media(prefers-reduced-motion:no-preference){
+ @keyframes bh-polish-page{from{opacity:.35}to{opacity:1}}
+ @keyframes bh-polish-enter{from{opacity:0;translate:0 9px}to{opacity:1;translate:0 0}}
+ .bh-app .bh-route-transition{animation:bh-polish-page 320ms cubic-bezier(.22,1,.36,1) both}
+ .bh-app .bh-server-heading,.bh-app .bh-console-layout>.bh-console-column,.bh-app .bh-console-layout>.bh-details-column,.bh-app .mc-page>header,.bh-app .mc-page>.mc-page-heading{animation:bh-polish-enter 420ms var(--bh-ease) backwards}
+ .bh-app .bh-console-layout>.bh-console-column{animation-delay:35ms}
+ .bh-app .bh-console-layout>.bh-details-column{animation-delay:70ms}
+ .bh-app .bh-server-grid>.bh-server-card:nth-child(-n+4){animation:bh-polish-enter 460ms var(--bh-ease) backwards}
+ .bh-app .bh-server-grid>.bh-server-card:nth-child(2){animation-delay:45ms}
+ .bh-app .bh-server-grid>.bh-server-card:nth-child(3){animation-delay:80ms}
+ .bh-app .bh-server-grid>.bh-server-card:nth-child(4){animation-delay:115ms}
+ .bh-app :is(button,a[role=button],.bh-nav-link,.bh-account-tabs a){transition-property:color,background-color,border-color,box-shadow,opacity,transform;transition-duration:220ms;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+ .bh-app button:active:not(:disabled):not([role=switch]){transform:scale(.975)}
+ .bh-app :is(.bh-account-menu,.bh-card-more[open] .bh-card-menu){animation:bh-menu-in 220ms var(--bh-ease) backwards}
+ .bh-app .mc-option-toggle i::after{transition:transform 240ms cubic-bezier(.22,1,.36,1)}
+ .bh-app :is(.bh-panel,.mc-option-cell){transition:border-color 220ms ease,box-shadow 220ms ease}
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .bh-app .bh-server-card:not(.bh-drag-preview):hover{transform:translateY(-3px)}
+ .bh-app .bh-server-card:has([draggable=true]:active){transform:none}
+ .bh-app :is(.bh-button,.bh-dashboard-create):hover:not(:disabled){transform:translateY(-1px)}
+ .bh-app :is(.bh-button,.bh-dashboard-create):active:not(:disabled){transform:translateY(0) scale(.975)}
+}
+@media(max-width:767px) and (prefers-reduced-motion:no-preference){
+ .bh-app .bh-route-transition{animation-duration:220ms}
+ .bh-app .bh-server-grid>.bh-server-card:nth-child(-n+4),.bh-app .bh-server-heading,.bh-app .bh-console-layout>.bh-console-column,.bh-app .bh-console-layout>.bh-details-column{animation-duration:280ms;animation-delay:0ms}
+}
+@media(prefers-reduced-motion:reduce){.bh-app *,.bh-app *::before,.bh-app *::after{animation:none!important;transition:none!important}}

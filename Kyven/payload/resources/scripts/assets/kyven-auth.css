@@ -1,0 +1,662 @@
+/* Kyven authentication pages. Auth behaviour remains in the existing React flows. */
+.kyven-auth-shell {
+    --auth-bg: #09070e;
+    --auth-panel: #100d18;
+    --auth-muted: #aaa5b5;
+    --auth-border: rgba(255, 255, 255, .1);
+    --auth-accent: var(--theme-accent, #7b42ed);
+    min-height: 100vh;
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(410px, .88fr) minmax(500px, 1.12fr);
+    color: #fff;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--auth-bg);
+}
+
+.kyven-auth-shell,
+.kyven-auth-shell * {
+    box-sizing: border-box;
+}
+
+.kyven-auth-panel {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background:
+        radial-gradient(ellipse at 9% 4%, rgba(119, 61, 211, .11), transparent 34%),
+        linear-gradient(145deg, #100d18 0%, #0b0911 62%, #09070e 100%);
+}
+
+.kyven-auth-header {
+    width: 100%;
+    min-height: 86px;
+    padding: 38px clamp(26px, 4.4vw, 68px) 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.kyven-auth-brand {
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #fff;
+    text-decoration: none;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+}
+
+.kyven-auth-brand img {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    object-fit: contain;
+}
+
+.kyven-auth-brand span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.kyven-auth-tagline {
+    color: #797486;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .15em;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.kyven-auth-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 45px clamp(26px, 4.4vw, 68px) 38px;
+}
+
+.kyven-auth-card {
+    width: min(100%, 448px);
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.kyven-auth-eyebrow {
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #bbb4c8;
+    font-size: 11px;
+    font-weight: 650;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.kyven-auth-eyebrow-mark,
+.kyven-auth-promo-kicker span {
+    width: 7px;
+    height: 7px;
+    display: inline-block;
+    border-radius: 50%;
+    background: #a578ff;
+    box-shadow: 0 0 16px rgba(165, 120, 255, .8);
+}
+
+.kyven-auth-title {
+    margin: 0;
+    color: #fff;
+    text-align: left;
+    font-size: clamp(29px, 3vw, 38px);
+    line-height: 1.15;
+    font-weight: 760;
+    letter-spacing: -.04em;
+}
+
+.kyven-auth-subtitle {
+    margin: 10px 0 30px;
+    color: var(--auth-muted);
+    text-align: left;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.kyven-auth-flashes {
+    margin: 0 0 18px;
+}
+
+.kyven-auth-flashes > div {
+    border-radius: 8px;
+}
+
+.kyven-auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.kyven-auth-form label {
+    display: block;
+    margin: 0 0 8px;
+    color: #d6d2df;
+    font-size: 13px;
+    font-weight: 550;
+}
+
+.kyven-auth-card input:not([type='checkbox']):not([type='radio']),
+.kyven-auth-card textarea,
+.kyven-auth-card select {
+    width: 100%;
+    min-height: 49px;
+    padding: 11px 14px;
+    border: 1px solid #30293b !important;
+    border-radius: 9px !important;
+    outline: none;
+    background: #171321 !important;
+    color: #fff !important;
+    font: inherit;
+    font-size: 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .025) !important;
+    transition: border-color .16s ease, box-shadow .16s ease, background .16s ease;
+}
+
+.kyven-auth-card input:not([type='checkbox']):not([type='radio']):focus,
+.kyven-auth-card textarea:focus,
+.kyven-auth-card select:focus {
+    border-color: #9668f2 !important;
+    background: #1b1628 !important;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, .17) !important;
+}
+
+.kyven-auth-card input[type='checkbox'] {
+    accent-color: var(--auth-accent);
+}
+
+.kyven-auth-card .input-help {
+    margin: 6px 0 0;
+    color: #9f99ab;
+    font-size: 12px;
+}
+
+.kyven-auth-card .input-help.error {
+    color: #fca5a5;
+}
+
+.kyven-auth-card button[type='submit'] {
+    width: 100%;
+    min-height: 49px;
+    border: 0;
+    border-radius: 9px;
+    background: linear-gradient(105deg, var(--auth-accent), #9157ef);
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: .025em;
+    text-transform: uppercase;
+    box-shadow: 0 10px 25px rgba(86, 40, 164, .24);
+    transition: transform .16s ease, filter .16s ease, box-shadow .16s ease;
+}
+
+.kyven-auth-card button[type='submit']:hover:not(:disabled) {
+    filter: brightness(1.09);
+    transform: translateY(-1px);
+    box-shadow: 0 13px 30px rgba(86, 40, 164, .34);
+}
+
+.kyven-auth-card button[type='submit']:focus-visible,
+.kyven-auth-card a:focus-visible,
+.kyven-auth-brand:focus-visible {
+    outline: 2px solid #c4a7ff;
+    outline-offset: 3px;
+}
+
+.kyven-auth-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: -2px;
+    font-size: 13px;
+}
+
+.kyven-auth-card a:not(.kyven-auth-brand) {
+    color: #b99aff;
+    text-decoration: none;
+}
+
+.kyven-auth-card a:not(.kyven-auth-brand):hover {
+    color: #d0bcff;
+    text-decoration: underline;
+}
+
+.kyven-auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #827c8d;
+    font-size: 10px;
+    letter-spacing: .12em;
+}
+
+.kyven-auth-divider::before,
+.kyven-auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #302b39;
+}
+
+.kyven-auth-discord {
+    min-height: 47px;
+    padding: 0 14px;
+    border: 1px solid #393246;
+    border-radius: 9px;
+    background: #171321;
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none !important;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.kyven-auth-discord:hover {
+    background: #211a2e;
+    border-color: #655180;
+}
+
+.kyven-auth-powered,
+.kyven-auth-footer {
+    color: #777182;
+    font-size: 11px;
+}
+
+.kyven-auth-powered {
+    margin: 24px 0 0;
+    text-align: left;
+}
+
+.kyven-auth-footer {
+    min-height: 54px;
+    padding: 0 clamp(26px, 4.4vw, 68px) 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+.kyven-auth-promo {
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    padding: clamp(28px, 4vw, 58px);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    background: #0a0810;
+}
+
+.kyven-auth-promo::before,
+.kyven-auth-promo::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.kyven-auth-promo::before {
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 78% 21%, rgba(123, 64, 226, .25), transparent 42%),
+        radial-gradient(ellipse at 16% 76%, rgba(58, 29, 104, .3), transparent 46%),
+        linear-gradient(160deg, #11101a 0%, #0b0911 56%, #100b18 100%);
+}
+
+.kyven-auth-promo::after {
+    width: 720px;
+    height: 720px;
+    right: -280px;
+    top: -320px;
+    border: 1px solid rgba(182, 153, 255, .08);
+    border-radius: 50%;
+    box-shadow: 0 0 0 70px rgba(182, 153, 255, .025), 0 0 0 140px rgba(182, 153, 255, .018);
+}
+
+.kyven-auth-promo-gallery {
+    position: absolute;
+    top: 8%;
+    left: 7%;
+    right: 7%;
+    height: 57%;
+    display: grid;
+    grid-template-columns: 1.12fr .88fr;
+    grid-template-rows: 1.05fr .86fr;
+    gap: clamp(9px, 1.3vw, 18px);
+    transform: rotate(-1.2deg);
+    filter: drop-shadow(0 26px 38px rgba(0, 0, 0, .36));
+}
+
+.kyven-auth-promo-tile {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .15);
+    border-radius: 13px;
+    background: #17121f;
+    box-shadow: 0 14px 42px rgba(0, 0, 0, .3);
+}
+
+.kyven-auth-promo-tile::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 5, 11, .02) 20%, rgba(7, 5, 11, .72) 100%);
+}
+
+.kyven-auth-promo-tile img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .5s ease;
+}
+
+.kyven-auth-promo-tile-hero {
+    grid-column: 1 / 3;
+}
+
+.kyven-auth-promo-tile-hero img {
+    object-position: center 52%;
+}
+
+.kyven-auth-promo-tile-world img {
+    object-position: center;
+}
+
+.kyven-auth-promo-tile-nodes img {
+    object-position: 70% center;
+}
+
+.kyven-auth-promo-tile-label {
+    position: absolute;
+    z-index: 1;
+    left: 15px;
+    bottom: 13px;
+    color: rgba(255, 255, 255, .86);
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: .16em;
+}
+
+.kyven-auth-promo-copy {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 660px);
+    margin: 0 auto 4px;
+    padding-top: min(56vh, 500px);
+}
+
+.kyven-auth-promo-kicker {
+    margin: 0 0 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #c7b3f0;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .17em;
+}
+
+.kyven-auth-promo-kicker span {
+    width: 6px;
+    height: 6px;
+}
+
+.kyven-auth-promo-copy h2 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(32px, 4vw, 52px);
+    line-height: 1.05;
+    font-weight: 780;
+    letter-spacing: -.05em;
+}
+
+.kyven-auth-promo-copy h2 span {
+    color: #c7a9ff;
+}
+
+.kyven-auth-promo-description {
+    max-width: 440px;
+    margin: 16px 0 0;
+    color: #b2adbd;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.kyven-auth-promo-features {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.kyven-auth-promo-features span {
+    padding: 8px 11px;
+    border: 1px solid rgba(223, 210, 255, .15);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .045);
+    color: #ded7ea;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: .025em;
+    backdrop-filter: blur(8px);
+}
+
+.kyven-auth-promo-watermark {
+    position: absolute;
+    right: 7%;
+    top: 48%;
+    color: rgba(255, 255, 255, .035);
+    font-size: clamp(54px, 9vw, 130px);
+    font-weight: 900;
+    letter-spacing: .14em;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+}
+
+@media (max-width: 1000px) {
+    .kyven-auth-shell {
+        grid-template-columns: minmax(360px, .95fr) minmax(390px, 1.05fr);
+    }
+
+    .kyven-auth-tagline {
+        display: none;
+    }
+
+    .kyven-auth-header,
+    .kyven-auth-main,
+    .kyven-auth-footer {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .kyven-auth-promo {
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+
+    .kyven-auth-promo-gallery {
+        left: 6%;
+        right: 6%;
+        height: 54%;
+    }
+
+    .kyven-auth-promo-copy {
+        padding-top: min(52vh, 430px);
+    }
+}
+
+@media (max-width: 760px) {
+    .kyven-auth-shell {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .kyven-auth-panel {
+        min-height: auto;
+        order: 0;
+    }
+
+    .kyven-auth-header {
+        min-height: 72px;
+        padding: 22px 22px 0;
+    }
+
+    .kyven-auth-brand {
+        font-size: 15px;
+    }
+
+    .kyven-auth-brand img {
+        width: 34px;
+        height: 34px;
+        flex-basis: 34px;
+    }
+
+    .kyven-auth-main {
+        padding: 46px 22px 34px;
+    }
+
+    .kyven-auth-card {
+        width: min(100%, 500px);
+    }
+
+    .kyven-auth-title {
+        font-size: clamp(29px, 8vw, 36px);
+    }
+
+    .kyven-auth-footer {
+        min-height: 48px;
+        padding: 0 22px 20px;
+    }
+
+    .kyven-auth-promo {
+        min-height: 350px;
+        padding: 24px 22px 30px;
+        order: 1;
+    }
+
+    .kyven-auth-promo-gallery {
+        top: 18px;
+        left: 22px;
+        right: 22px;
+        height: 125px;
+        grid-template-columns: 1.15fr .85fr;
+        grid-template-rows: 1fr;
+        gap: 9px;
+        transform: rotate(-.6deg);
+    }
+
+    .kyven-auth-promo-tile-hero {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .kyven-auth-promo-tile-world {
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .kyven-auth-promo-tile-nodes {
+        display: none;
+    }
+
+    .kyven-auth-promo-tile-label {
+        left: 10px;
+        bottom: 9px;
+        font-size: 8px;
+        letter-spacing: .11em;
+    }
+
+    .kyven-auth-promo-copy {
+        width: 100%;
+        margin: auto 0 0;
+        padding-top: 150px;
+    }
+
+    .kyven-auth-promo-copy h2 {
+        font-size: clamp(29px, 7vw, 39px);
+    }
+
+    .kyven-auth-promo-description {
+        max-width: 500px;
+        margin-top: 10px;
+        font-size: 13px;
+    }
+
+    .kyven-auth-promo-features {
+        margin-top: 14px;
+    }
+
+    .kyven-auth-promo-watermark {
+        top: 21px;
+        right: 22px;
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 420px) {
+    .kyven-auth-header {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .kyven-auth-main {
+        padding: 38px 18px 28px;
+    }
+
+    .kyven-auth-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .kyven-auth-footer span:last-child {
+        display: none;
+    }
+
+    .kyven-auth-links {
+        font-size: 12px;
+    }
+
+    .kyven-auth-promo {
+        min-height: 360px;
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .kyven-auth-promo-gallery {
+        left: 18px;
+        right: 18px;
+    }
+
+    .kyven-auth-promo-watermark {
+        right: 18px;
+        font-size: 34px;
+    }
+}
