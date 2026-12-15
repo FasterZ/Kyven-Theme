@@ -1,0 +1,21 @@
+Kyven 1.4.1 — verification record
+Date: 14 December 2026
+Target: Pterodactyl 1.15.3
+
+Completed
+- Installed the locked frontend dependencies with Node 22.24.0 and Yarn 1.22.22 using a temporary writable HOME/cache. The frozen-lockfile install completed; Yarn reported peer-dependency warnings.
+- Webpack compiled the frontend in production mode using the package's webpack configuration. Minification was disabled because the Terser production build exceeded the available build time; the included JavaScript is therefore larger than a normal minified release. The build exited successfully, with nine existing PostCSS warnings about complex :is() selectors in motion-polish.css, plus stale Browserslist/deprecation notices.
+- Verified all 29 entries in public/assets/manifest.json resolve to packaged files and each declared SHA-384 integrity value matches. Removed unreferenced stale JavaScript assets from the staging payload.
+- Parsed all PHP files in the package, including the installer verification helpers, with php-parser 3.7.0 using its PHP 8.3 grammar. This checks syntax only; it does not substitute for PHP linting or Laravel execution.
+- bash -n passed for install.sh and restore.sh.
+- Refreshed the payload file/hash manifests, verified their SHA-256 values, and tested the ZIP archive for corruption and unintended dependency/cache files.
+
+Not completed / limitations
+- PHP CLI, Composer, and Docker are not installed in the build environment. No PHP -l, Laravel bootstrap, database migration, installer preflight against a real panel, or post-install verification could be run.
+- No live Cloudflare, RCON, panel API, browser, or fresh VPS integration test was performed. Configure and test those services on a staging panel before production use.
+- The full TypeScript no-emit check timed out without diagnostics (the whole project after three minutes and a scoped check after ten minutes); no successful TypeScript typecheck is claimed. Webpack/Babel compilation did succeed.
+- ESLint could not run because the payload has no ESLint configuration.
+- Jest ran 15 suites: 7 passed and 8 failed to load/execute because the frozen dependency set resolves @babel/core 7.18.5 while @babel/plugin-syntax-import-attributes requires Babel 7.22 or newer. The summary was 59 passing and 1 failing test; the failures were in the test transform/provider suite, not an integration test of the Kyven add-ons.
+- No second-VPS installation or live browser acceptance test is claimed.
+
+The original dirty tree at /home/user/kyven-theme was not modified; changes and package assembly were done in the isolated staging copy at /home/user/kyven-addon-work/Kyven.

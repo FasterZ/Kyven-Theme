@@ -1,0 +1,286 @@
+/* Kyven authentication pages. The React auth app remains responsible for the
+   panel's CSRF, CAPTCHA, password-reset, and two-factor flows. */
+.kyven-auth-shell {
+    min-height: 100vh;
+    width: 100%;
+    padding: 0 clamp(16px, 5vw, 64px);
+    display: flex;
+    flex-direction: column;
+    color: #fff;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: #0b0712;
+    background-image:
+        linear-gradient(90deg, rgba(11, 7, 18, .70), rgba(11, 7, 18, .84)),
+        url('/assets/kyven_datacenter_art.png?v=4.0');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.kyven-auth-shell,
+.kyven-auth-shell * {
+    box-sizing: border-box;
+}
+
+.kyven-auth-header,
+.kyven-auth-footer {
+    width: 100%;
+    max-width: 1220px;
+    min-height: 72px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.kyven-auth-brand,
+.kyven-auth-card-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 800;
+    letter-spacing: .08em;
+}
+
+.kyven-auth-brand img {
+    width: 29px;
+    height: 29px;
+    object-fit: contain;
+}
+
+.kyven-auth-tagline {
+    color: #a7a0b6;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .14em;
+}
+
+.kyven-auth-main {
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 24px 0 38px;
+}
+
+.kyven-auth-card {
+    width: min(100%, 520px);
+    padding: 34px clamp(22px, 5vw, 42px) 26px;
+    border: 1px solid rgba(255, 255, 255, .09);
+    border-radius: 14px;
+    background: rgba(14, 16, 24, .96);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.kyven-auth-card-brand {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 12px;
+    color: #c4b5fd;
+}
+
+.kyven-auth-card-brand img {
+    width: 25px;
+    height: 25px;
+    object-fit: contain;
+}
+
+.kyven-auth-title {
+    margin: 0;
+    color: #fff;
+    text-align: center;
+    font-size: clamp(22px, 4vw, 28px);
+    line-height: 1.25;
+    font-weight: 750;
+}
+
+.kyven-auth-subtitle {
+    margin: 7px 0 24px;
+    color: #9ca3af;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.kyven-auth-flashes {
+    margin: 0 0 16px;
+}
+
+.kyven-auth-flashes > div {
+    border-radius: 8px;
+}
+
+.kyven-auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.kyven-auth-form label {
+    display: block;
+    margin: 0 0 7px;
+    color: #d1d5db;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.kyven-auth-card input:not([type='checkbox']):not([type='radio']),
+.kyven-auth-card textarea,
+.kyven-auth-card select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 13px;
+    border: 1px solid #262a35 !important;
+    border-radius: 7px !important;
+    outline: none;
+    background: #0b0c10 !important;
+    color: #fff !important;
+    font: inherit;
+    font-size: 14px;
+    box-shadow: none !important;
+}
+
+.kyven-auth-card input:not([type='checkbox']):not([type='radio']):focus,
+.kyven-auth-card textarea:focus,
+.kyven-auth-card select:focus {
+    border-color: #8b5cf6 !important;
+    box-shadow: 0 0 0 2px rgba(139, 92, 246, .18) !important;
+}
+
+.kyven-auth-card input[type='checkbox'] {
+    accent-color: #8b5cf6;
+}
+
+.kyven-auth-card .input-help {
+    margin: 6px 0 0;
+    color: #9ca3af;
+    font-size: 12px;
+}
+
+.kyven-auth-card .input-help.error {
+    color: #fca5a5;
+}
+
+.kyven-auth-card button[type='submit'] {
+    width: 100%;
+    min-height: 46px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--theme-accent, #6f38f3);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: 0;
+    text-transform: none;
+    box-shadow: none;
+}
+
+.kyven-auth-card button[type='submit']:hover:not(:disabled) {
+    background: #7c45fb;
+}
+
+.kyven-auth-links {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: -3px;
+    font-size: 13px;
+}
+
+.kyven-auth-card a:not(.kyven-auth-brand) {
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+.kyven-auth-card a:not(.kyven-auth-brand):hover {
+    color: #c4b5fd;
+    text-decoration: underline;
+}
+
+.kyven-auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #7b8190;
+    font-size: 11px;
+    letter-spacing: .08em;
+}
+
+.kyven-auth-divider::before,
+.kyven-auth-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #252833;
+}
+
+.kyven-auth-discord {
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1px solid #262a35;
+    border-radius: 8px;
+    background: #13151c;
+    color: #fff !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 14px;
+    font-weight: 550;
+    text-decoration: none !important;
+    transition: background .15s ease, border-color .15s ease;
+}
+
+.kyven-auth-discord:hover {
+    background: #1b1d27;
+    border-color: #49415c;
+}
+
+.kyven-auth-powered,
+.kyven-auth-footer {
+    color: #737987;
+    font-size: 12px;
+}
+
+.kyven-auth-powered {
+    margin: 22px 0 0;
+    text-align: center;
+}
+
+.kyven-auth-footer {
+    min-height: 54px;
+}
+
+@media (max-width: 560px) {
+    .kyven-auth-shell {
+        padding: 0 16px;
+    }
+
+    .kyven-auth-header {
+        min-height: 60px;
+    }
+
+    .kyven-auth-tagline,
+    .kyven-auth-footer span:last-child {
+        display: none;
+    }
+
+    .kyven-auth-main {
+        padding: 18px 0 26px;
+    }
+
+    .kyven-auth-card {
+        padding: 28px 20px 22px;
+    }
+
+    .kyven-auth-footer {
+        justify-content: center;
+    }
+}
