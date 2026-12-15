@@ -1,0 +1,9 @@
+import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import http, { httpErrorToHuman } from '@/api/http';
+import Can from '@/components/elements/Can';
+import { useServer,apiBase,useData,FeatureGate,PageHeading,LoadError,Empty } from './shared';
+import { BridgeNotice,WorldMap } from './PlayerWidgets';
+const Worlds=()=>{const s=useServer(),base=apiBase(s.id),viewer=useLocation().pathname.endsWith('/world-viewer');const {data,error}=useData<any>(base+'/worlds');const {data:bridge}=useData<any>(base+'/utils',5000);const [map,setMap]=useState(''),[failure,setFailure]=useState('');
+return <div className={'mc-page'}><PageHeading title={viewer?'World Viewer':'World Manager'} description={viewer?'Real top-down maps from loaded server chunks.':'World folders detected from actual level.dat files.'}/><LoadError error={error}/>{failure&&<p className={'bh-error'}>{failure}</p>}{viewer&&<BridgeNotice/>}<div className={'mc-plugin-grid'}>{(data?.worlds||[]).map((w:any)=><section className={'bh-panel mc-detail-block'} key={w.path}><h3>{w.name}</h3><code>{w.path}</code><p className={'mc-muted'}>Existing world data</p><Link className={'bh-button'} to={`/server/${s.id}/files#${encodeURIComponent(w.path)}`}>Manage files</Link>{(()=>{const live=bridge?.state?.worlds?.find((x:any)=>x.name===w.name);return live&&<Can action={'control.console'}><button className={'bh-button'} onClick={()=>{setFailure('');setMap(live.uuid);http.post(base+'/map',{world:live.uuid,x:Math.floor(live.spawn.x),z:Math.floor(live.spawn.z)}).catch(e=>setFailure(httpErrorToHuman(e)));}}>View spawn map</button></Can>;})()}</section>)}</div>{data&&!data.worlds.length&&<Empty>No saved world directories found yet.</Empty>}{map&&<WorldMap uuid={map} open={!!map} onClose={()=>setMap('')}/>}</div>;};
+export default ()=><FeatureGate options><Worlds/></FeatureGate>;

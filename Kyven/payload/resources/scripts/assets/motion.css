@@ -1,0 +1,56 @@
+/* Short, compositor-friendly interactions. Never animate console output or layout. */
+.bh-app{--bh-ease:cubic-bezier(.22,1,.36,1);--bh-motion-fast:140ms;--bh-motion:220ms}
+@keyframes bh-page-in{from{opacity:.45}to{opacity:1}}
+@keyframes bh-surface-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@keyframes bh-menu-in{from{opacity:0;transform:translateY(-4px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes bh-fade-in{from{opacity:0}to{opacity:1}}
+.bh-app .bh-route-transition{min-width:0;animation:bh-page-in 220ms var(--bh-ease) both}
+.bh-app .bh-nav-link,.bh-app .bh-back-dashboard,.bh-app .bh-button,.bh-app .bh-dashboard-create,.bh-app .bh-search-trigger,.bh-app .bh-account-trigger,.bh-app .bh-icon-button,.bh-app .bh-file-actions-trigger,.bh-app .mc-tabs button,.bh-app .mc-player-row,.bh-app .bh-account-tabs a{transition-property:background-color,border-color,color,opacity,box-shadow;transition-duration:var(--bh-motion-fast);transition-timing-function:ease-out}
+.bh-app :is(.bh-button,.bh-dashboard-create,.bh-icon-button,.bh-file-actions-trigger){transition-property:background-color,border-color,color,opacity,transform}
+.bh-app :is(.bh-button,.bh-dashboard-create,.bh-icon-button):active:not(:disabled){transform:scale(.98)}
+.bh-app :is(input,textarea,select){transition:border-color 160ms ease,box-shadow 160ms ease,background-color 160ms ease}
+.bh-app :is(.bh-server-card,.mc-software-card,.mc-plugin-card){transition:border-color 180ms ease,background-color 180ms ease,box-shadow 180ms ease}
+.bh-app .bh-server-grid>.bh-server-card{animation:bh-surface-in 300ms var(--bh-ease) backwards}
+.bh-app .bh-server-grid>.bh-server-card:nth-child(2){animation-delay:25ms}.bh-app .bh-server-grid>.bh-server-card:nth-child(3){animation-delay:50ms}.bh-app .bh-server-grid>.bh-server-card:nth-child(4){animation-delay:75ms}.bh-app .bh-server-grid>.bh-server-card:nth-child(n+5){animation-delay:95ms}
+.bh-app .bh-account-menu,.bh-app .bh-card-more[open] .bh-card-menu{animation:bh-menu-in 180ms var(--bh-ease) both;transform-origin:top right}
+.bh-dropdown-menu{animation:bh-menu-in 160ms cubic-bezier(.22,1,.36,1) both;transform-origin:top right}
+.bh-app :is(.mc-success,.bh-error,.bh-upload-panel,.bh-announcement){animation:bh-fade-in 180ms ease-out both}
+.bh-app .bh-meter i{transition:width 380ms cubic-bezier(.22,1,.36,1)}
+.bh-app .bh-upload-ring circle{transition:stroke-dashoffset 220ms linear}
+.bh-app .bh-file-drop-overlay{animation:bh-fade-in 140ms ease-out both}.bh-app .bh-file-drop-overlay>div{animation:bh-surface-in 180ms var(--bh-ease) both}
+@media(max-width:767px){
+ @keyframes bh-drawer-in{from{opacity:.3;translate:-14px 0}to{opacity:1;translate:0 0}}
+ @keyframes bh-drawer-out{from{opacity:1;translate:0 0}to{opacity:0;translate:-12px 0}}
+ @keyframes bh-backdrop-out{from{opacity:1}to{opacity:0}}
+ .bh-mobile-nav-open .bh-app .bh-sidebar{animation:bh-drawer-in 220ms cubic-bezier(.22,1,.36,1) both}
+ .bh-mobile-backdrop{animation:bh-fade-in 180ms ease-out both}
+ .bh-mobile-nav-closing .bh-app .bh-sidebar{animation:bh-drawer-out 160ms ease-in both;pointer-events:none}
+ .bh-mobile-nav-closing .bh-mobile-backdrop{animation:bh-backdrop-out 160ms ease-in both;pointer-events:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .bh-app *,.bh-app *::before,.bh-app *::after,.bh-dropdown-menu{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Motion-only polish: no geometry, colours, routing or event changes. */
+.bh-app :is(.bh-server-card,.mc-software-card,.mc-plugin-card){transition-property:border-color,background-color,box-shadow,transform;transition-duration:220ms;transition-timing-function:var(--bh-ease)}
+.bh-app .bh-card-art{transition:transform 420ms var(--bh-ease);transform-origin:center}
+.bh-app .bh-dashboard-page>div:first-child{animation:bh-surface-in 260ms var(--bh-ease) backwards}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .bh-app .bh-server-card:hover .bh-card-art{transform:scale(1.015)}
+ .bh-app .mc-software-card:hover,.bh-app .mc-plugin-card:hover{transform:translateY(-2px)}
+}
+/* Native scroll timelines progressively enhance offscreen cards, without JS
+   listeners or hidden content in browsers without timeline support. */
+@supports(animation-timeline:view()){
+ @media(min-width:768px) and (hover:hover) and (prefers-reduced-motion:no-preference){
+  @keyframes bh-scroll-surface{from{opacity:.65;translate:0 7px}to{opacity:1;translate:0 0}}
+  .bh-app .bh-server-grid>.bh-server-card:nth-child(n+5){animation:bh-scroll-surface linear both;animation-delay:0s;animation-timeline:view();animation-range:entry 0% entry 55%}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ .bh-app .bh-server-card:hover,.bh-app .mc-software-card:hover,.bh-app .mc-plugin-card:hover,.bh-app .bh-server-card:hover .bh-card-art{transform:none!important;translate:none!important}
+}
+
+.bh-app .bh-card-heading[draggable=true]{cursor:grab}.bh-app .bh-card-heading[draggable=true]:active{cursor:grabbing}.bh-app .bh-reorder-target{opacity:1}.bh-app .bh-card-heading[draggable=true] a{ -webkit-user-drag:none }
+
+.bh-app .bh-drag-preview,.bh-app .bh-drag-preview *{animation:none!important;transition:none!important}.bh-app .bh-drag-preview{opacity:1!important;translate:none!important;pointer-events:none!important}.bh-app .bh-drag-preview .bh-card-art{transform:none!important}
