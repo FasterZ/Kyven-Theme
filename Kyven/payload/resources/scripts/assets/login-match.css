@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* Workspace palette shares the existing login design. Auth templates are independent. */
+.bh-app {
+    --bh-bg:#0a0712;
+    --bh-panel:#0e1018;
+    --bh-border:rgba(255,255,255,.08);
+    --bh-text:#ffffff;
+    --bh-muted:#9ca3af;
+    --bh-accent:var(--theme-accent,#7f50f2);
+    background:#0a0712!important;
+    background-image:linear-gradient(rgba(11,7,18,.94),rgba(11,7,18,.98)),url('/assets/kyven_datacenter_art.png?v=4.0')!important;
+    background-size:cover!important;
+    background-attachment:fixed!important;
+    color:#fff;
+    font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+.bh-app>div.flex-1 { background:transparent!important; }
+.bh-app h1,.bh-app h2,.bh-app h3,.bh-app button,.bh-app input { font-family:inherit; }
+.bh-app .bh-sidebar { background:#0c0a12; border-color:#221c32; }
+.bh-app .bh-brand { border-color:#221c32; }
+.bh-app .bh-brand>span { font-weight:700; }
+.bh-app .bh-brand>span span { color:#ab8bfa; }
+.bh-app .bh-nav-link { color:#a5a0b2; }
+.bh-app .bh-nav-link svg { color:#8d859f; }
+.bh-app .bh-nav-link:hover { background:#181225; color:#fff; }
+.bh-app .bh-nav-active { background:var(--theme-accent,#7f50f2); border-color:var(--theme-accent,#7f50f2); color:#fff; }
+.bh-app .bh-nav-active svg { color:#fff; }
+.bh-app .bh-back-dashboard { border-color:#221c32; color:#a5a0b2; }
+.bh-app .bh-topbar { background:rgba(12,10,18,.94); border-color:#221c32; }
+.bh-app .bh-topbar>div:first-of-type { background:#0b0c10; border-color:#252032; }
+.bh-app .bh-server-heading { border-color:#261f36; }
+.bh-app .bh-eyebrow { color:#a39ab8; }
+.bh-app .bh-runtime-line { color:#9ca3af; }
+.bh-app .bh-runtime-line span+span { border-color:#342b4b; }
+.bh-app .bh-panel { background:rgba(14,16,24,.96); border:1px solid rgba(255,255,255,.08); border-radius:12px; }
+.bh-app .bh-panel-heading { border-color:#24202f; }
+.bh-app .bh-panel-heading h2>svg { color:#ab8bfa; }
+.bh-app .bh-button { background:#16121f; border-color:#2e2643; color:#e5e0ef; border-radius:7px; }
+.bh-app .bh-button:hover:enabled { background:#1f1831; border-color:#5b4492; }
+.bh-app .bh-primary { background:var(--theme-accent,#7f50f2); border-color:var(--theme-accent,#7f50f2); color:#fff; }
+.bh-app .bh-primary:hover:enabled { background:var(--theme-accent,#7f50f2); border-color:var(--theme-accent,#7f50f2); }
+.bh-app .bh-danger { color:#f1a0a0; background:#261218; border-color:#57232e; }
+.bh-app .bh-danger:hover:enabled { background:#391820; border-color:#8a3447; }
+.bh-app .bh-resource { border-color:#24202f; }
+.bh-app .bh-resource-label>span:first-child { color:#a9a2b9; }
+.bh-app .bh-resource-label svg { color:#ab8bfa; }
+.bh-app .bh-meter { background:#262033; }.bh-app .bh-meter i { background:var(--theme-accent,#7f50f2); }
+.bh-app .bh-command { border-color:#24202f; background:#100d16; }
+.bh-app .bh-command>span { color:#ab8bfa; }
+.bh-app .bh-command input { background:transparent!important; }
+.bh-app .bh-auto-scroll input { accent-color:var(--theme-accent,#7f50f2); }
+.bh-app .bh-icon-button:hover { background:#221a35; color:#cab5fd; }
+.bh-app .bh-connection .bh-address { border-color:#24202f; }
+.bh-app .bh-card-name:hover { color:#cab5fd; }
+.bh-app .bh-card-links a { background:#191426; border-color:#322849; color:#b4a7d3; }
+.bh-app .bh-card-links a:hover { background:#251a40; color:#fff; }
+.bh-app .bh-card-metrics,.bh-app .bh-card-metric { border-color:#262132; }
+.bh-app .bh-card-metric>span svg,.bh-app .bh-summary svg { color:#ab8bfa; }
+.bh-app .bh-card-power .bh-button:first-child { background:var(--theme-accent,#7f50f2); border-color:var(--theme-accent,#7f50f2); color:#fff; }
+.bh-app .bh-card-power .bh-button:first-child:hover:enabled { background:var(--theme-accent,#7f50f2); }
+.bh-app .runtime-icon { border-color:#40345f; background:#1d152f; color:#bba7ed; }
+.bh-app .runtime-python { background:#14212b; border-color:#2a3e50; color:#f3cb57; }
+.bh-app .runtime-node { background:#19231c; border-color:#2d4032; color:#a3cc87; }
+.bh-app .runtime-minecraft { background:#1e261e; border-color:#364234; color:#b0c89b; }
+.bh-app input[type=text]:not(.bh-command input),.bh-app input[type=password],.bh-app input[type=email],.bh-app input[type=number],.bh-app textarea,.bh-app select { background:#0b0c10!important; border-color:#1f242f!important; border-radius:7px!important; }
+.bh-app input:focus,.bh-app textarea:focus,.bh-app select:focus { border-color:var(--theme-accent,#7f50f2)!important; }
+.bh-app ::-webkit-scrollbar-track { background:#0a0712; }.bh-app ::-webkit-scrollbar-thumb { background:#2e2445; }
+/* Original dashboard/account controls use the same purple accents. */
+.bh-app a.bg-\[\#8d7abb\],.bh-app button.bg-\[\#8d7abb\] { background:var(--theme-accent,#7f50f2); }
+.bh-app .bh-sidebar nav:not(.bh-nav)>a,.bh-app .bh-sidebar nav:not(.bh-nav)>button { border-left-color:transparent; }
+.bh-app .bh-sidebar nav:not(.bh-nav)>a[aria-current=page] { border-left-color:var(--theme-accent,#7f50f2); background:#1d1432!important; color:#fff; }
+.bh-app button.bg-primary-500,.bh-app button.bg-blue-600,.bh-app button.bg-blue-500,.bh-app a.bg-primary-500,.bh-app a.bg-blue-600 { background:var(--theme-accent,#7f50f2)!important; border-color:var(--theme-accent,#7f50f2)!important; box-shadow:none!important; }
+.bh-app button.bg-primary-500:hover,.bh-app button.bg-blue-600:hover,.bh-app button.bg-blue-500:hover,.bh-app a.bg-primary-500:hover,.bh-app a.bg-blue-600:hover { background:var(--theme-accent,#7f50f2)!important; }
