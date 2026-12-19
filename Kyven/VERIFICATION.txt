@@ -1,0 +1,24 @@
+Kyven 1.5.2 — verification record
+Date: 14 December 2026
+Target: Pterodactyl 1.15.3
+
+Release changes
+- Restored the theme editor browser script and improved its desktop/tablet/mobile preview behavior.
+- Added Cloudflare DNS TTL configuration (automatic `1` or `60`–`86400` seconds), validation, persistence, and a Subdomain Manager return path for the Cloudflare access test.
+- Exposed the panel-wide Google Drive toggle and gated Drive API operations, scheduled backups, and queued processing with it. Backup history remains readable and disabling the feature does not delete user-owned Drive files.
+- Removed the stale orphan-record list from the Add-ons view; corrected release-version fixtures to 1.5.2.
+- Hardened installation to copy only indexed payload files and exclude workspace `node_modules`; the package verifier now cross-checks the payload index against the manifest.
+
+Checks performed
+- Node.js v22.24.0: `node --check public/assets/theme-editor-admin.js` passed; `npm run tsc` passed.
+- Jest: all 15 frontend suites and 82 tests passed when run by suite under Node.js v22.24.0. The two larger runtime suites passed separately with `--detectOpenHandles` (2/2 and 4/4). A combined `npm test -- --runInBand` invocation did not return within 300 seconds and was stopped; no individual suite failures were reported in the successful per-suite runs.
+- Production Webpack 5.105.2 reported a successful compile under Node.js v22.24.0. The refreshed frontend manifest contains 29 entries; every asset path and integrity digest was checked. Webpack reports stale Browserslist data and that Tailwind's line-clamp plugin is included by Tailwind itself.
+- A static PHP parser parsed 156 PHP files with zero syntax errors, including `verify.php` and `settings.php`. `bash -n` passed for `install.sh` and `restore.sh`; installer path validation passed safe/unsafe path cases.
+- `payload-files.txt` and `package-manifest.json` were refreshed for 2,501 payload files. Development `node_modules` is excluded. The final ZIP is checked with `unzip -t`; its SHA-256 is recorded in the adjacent `Kyven-1.5.2-final.zip.sha256` sidecar outside the ZIP.
+
+Runtime and verification limits
+- PHP CLI and Composer are absent, so `verify.php --package`, Laravel boot/route checks, PHP/Laravel tests, database migrations, and a target-panel install were not run. Static PHP parsing does not establish Laravel runtime behavior.
+- `npm run lint` could not run because this workspace has no ESLint configuration file.
+- No live browser session, fresh second-VPS install, Cloudflare DNS write, Google OAuth/Drive upload, queue-worker backup, or real license activation was exercised. The panel owner must test these against the target environment.
+- Google Drive still requires the panel OAuth client ID/secret, exact callback URI, asynchronous queue worker, scheduler/cron, backup permissions, and a valid Kyven license.
+- `restore.sh` restores files and saved theme settings; it does not reverse database migrations. Additive tables and Egg artwork columns remain after file rollback.
