@@ -1,0 +1,39 @@
+import { InventoryGrid, PlayerControls, BridgeNotice } from './PlayerWidgets';
+import RconControls from './RconControls';
+import PlayerHead from './PlayerHead';
+import React, { useEffect, useState } from 'react';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faUsers, faSearch, faSyncAlt, faClock, faSkull, faCrosshairs, faMapMarkerAlt, faCube } from '@fortawesome/free-solid-svg-icons';
+import { useServer, apiBase, useData, FeatureGate, PageHeading, LoadError, Empty, label } from './shared';
+import Can from '@/components/elements/Can';
+interface Player { skin_url?:string; name: string; uuid: string | null; online: boolean | null; }
+interface Roster { available: boolean; state: string; online: number | null; max: number | null; sample_limited: boolean; players: Player[]; can_read_stats: boolean; }
+interface Item { id: string; count: number; slot?: number; }
+interface Detail { live?: boolean; skin_url?: string; [key: string]: any; available: boolean; stats_available: boolean; saved_data_available: boolean; playtime_seconds: number | null; deaths: number | null; kills: number | null; distance_meters: number | null; position: number[] | null; dimension: string | null; xp_level: number | null; xp_points: number | null; inventory: Item[]; ender_chest: Item[]; blocks_broken: Item[]; entities_killed: Item[]; items_used: Item[]; }
+const PlayersPanel = () => {
+    const server = useServer(); const base = apiBase(server.id);
+    const { data, error, mutate } = useData<Roster>(base + '/players', 10000);
+    const [query, setQuery] = useState(''); const [tab, setTab] = useState('online'); const [selected, setSelected] = useState<Player | null>(null);
+    const { data: detail, error: detailError, mutate: refreshDetail } = useData<Detail>(selected?.uuid && data?.can_read_stats ? `${base}/players/${selected.uuid}` : null, 5000);
+    useEffect(() => { setSelected(null); }, [server.id]);
+    const players = (data?.players || []).filter((p) => (tab !== 'online' || p.online === true) && p.name.toLowerCase().includes(query.toLowerCase()));
+    const value = (v: number | null | undefined) => v == null ? '—' : v.toLocaleString();
+    const items = (title: string, entries: Item[], inventory = false) => <section className={'bh-panel mc-detail-block'}><h3>{title}</h3>{entries.length ? <div className={inventory ? 'mc-inventory' : 'mc-stat-list'}>{entries.map((i, n) => <div key={`${i.id}-${n}`} title={i.id}><FontAwesomeIcon icon={faCube} /><span>{label(i.id)}</span><strong>{i.count.toLocaleString()}</strong></div>)}</div> : <p className={'mc-muted'}>No saved entries</p>}</section>;
+    return <div className={'mc-page'}><PageHeading title={'Players'} description={'Online players and saved player statistics.'}><button className={'bh-button'} onClick={() => mutate()}><FontAwesomeIcon icon={faSyncAlt} />Refresh</button></PageHeading><LoadError error={error} />
+        <div className={'mc-player-overview bh-panel'}><div className={'mc-overview-icon'}><FontAwesomeIcon icon={faUsers} /></div><div><span>Players online</span><strong>{value(data?.online)}{data?.max != null && <small> / {data.max}</small>}</strong></div><p>{!data ? 'Checking server status…' : data.available ? data.state === 'offline' || data.state === 'stopped' ? 'Server is offline' : 'Reported by your server' : 'Server status query is unavailable'}</p></div>
+        <BridgeNotice />
+        <Can action={'file.read-content'}><Can action={'control.console'}><RconControls /></Can></Can>
+        {data?.sample_limited && <p className={'mc-notice'}>This server does not publish its full online roster. The count is reported separately; some player names may be hidden.</p>}
+        <div className={'mc-players-layout'}><section className={'bh-panel mc-roster'}><div className={'mc-tabs'}><button className={tab === 'online' ? 'active' : ''} onClick={() => setTab('online')}>Online</button><button className={tab === 'known' ? 'active' : ''} onClick={() => setTab('known')}>Known players</button></div><label className={'mc-search'}><FontAwesomeIcon icon={faSearch} /><input aria-label={'Search players'} placeholder={'Search a player…'} value={query} onChange={(e) => setQuery(e.target.value)} /></label>
+            {!data ? <Empty>Loading players…</Empty> : !players.length ? <Empty>{tab === 'online' ? data.online === 0 ? 'No players online.' : 'No online player names are available.' : 'No matching saved players.'}</Empty> : players.map((p) => <button key={p.name} className={`mc-player-row ${selected?.name === p.name ? 'selected' : ''}`} onClick={() => setSelected(p)}><PlayerHead name={p.name} uuid={p.uuid} skinUrl={p.skin_url} /><span><strong>{p.name}</strong><small>{p.online === true ? 'Online' : p.online === false ? 'Offline' : 'Status not reported'}</small></span><i className={p.online === true ? 'online' : ''} /></button>)}
+        </section><div className={'mc-player-details'}>{!selected ? <Empty>Select a player to see their saved data.</Empty> : <><section className={'bh-panel mc-player-title'}><PlayerHead name={selected.name} uuid={selected.uuid} skinUrl={detail?.skin_url} /><div><h2>{selected.name}</h2><code>{selected.uuid || 'UUID not reported'}</code></div></section><LoadError error={detailError} />
+            {!data?.can_read_stats ? <Empty>Reading player statistics requires permission to read server files.</Empty> : !selected.uuid ? <Empty>This server did not provide a player UUID.</Empty> : !detail && !detailError ? <Empty>Reading saved player data…</Empty> : detail && !detail.available ? <Empty>No saved player data was found in this world yet.</Empty> : detail && <>
+                <p className={'mc-notice'}>{detail.live ? 'Live server data · updated every 5 seconds.' : 'Saved snapshot from world files. Position and inventory may differ while the player is online.'}</p>
+                <section className={'mc-player-metrics'}>{[[faClock, 'Playtime', detail.playtime_seconds == null ? '—' : `${Math.floor(detail.playtime_seconds / 3600)}h ${Math.floor(detail.playtime_seconds / 60) % 60}m`], [faSkull, 'Deaths', value(detail.deaths)], [faCrosshairs, 'Player kills', value(detail.kills)], [faMapMarkerAlt, 'Distance', detail.distance_meters == null ? '—' : `${Math.round(detail.distance_meters).toLocaleString()} m`]].map(([icon, title, val]) => <div className={'bh-panel'} key={String(title)}><span><FontAwesomeIcon icon={icon as any} />{title}</span><strong>{val as string}</strong></div>)}</section>
+                <section className={'bh-panel mc-detail-block'}><h3>Saved position & experience</h3><div className={'mc-position'}>{detail.position ? detail.position.map((n, i) => <span key={i}>{['X', 'Y', 'Z'][i]} <strong>{n.toFixed(2)}</strong></span>) : <span>Position unavailable</span>}</div><p className={'mc-muted'}>{detail.dimension || 'Dimension unavailable'} · Level {value(detail.xp_level)} · XP {value(detail.xp_points)}</p></section>
+                {detail.saved_data_available && <><section className={'bh-panel mc-detail-block'}><h3>Inventory &amp; equipment</h3><InventoryGrid items={detail.inventory} uuid={detail.live?selected.uuid||undefined:undefined} onUpdated={()=>refreshDetail()}/></section><section className={'bh-panel mc-detail-block'}><h3>Ender chest</h3><InventoryGrid items={detail.ender_chest} ender uuid={detail.live?selected.uuid||undefined:undefined} onUpdated={()=>refreshDetail()}/></section></>}{selected.uuid && <PlayerControls uuid={selected.uuid} detail={detail} onUpdated={()=>{refreshDetail();mutate();}}/>}
+                {detail.stats_available && <div className={'mc-split'}>{items('Blocks broken', detail.blocks_broken)}{items('Entities killed', detail.entities_killed)}{items('Items used', detail.items_used)}</div>}
+            </>}</>}</div></div>
+    </div>;
+};
+export default () => <FeatureGate><PlayersPanel /></FeatureGate>;

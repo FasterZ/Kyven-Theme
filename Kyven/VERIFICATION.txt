@@ -1,0 +1,31 @@
+Kyven 1.5.2 — verification record
+Date: 14 December 2026
+Target: Pterodactyl 1.15.3
+
+SEO Manager release changes
+- Added a root-admin SEO Manager with global settings and allowlisted page-record create, update, duplicate, and delete controls. Settings remain in Kyven's existing encrypted `kyven_addon_settings` row; no SEO-specific migration or table is required.
+- Added server-rendered initial-HTML metadata for eligible guest routes, safe/validated JSON-LD, verification-token fields, technical analysis and local previews, plus dynamic public `/robots.txt` and `/sitemap.xml` endpoints.
+- Restricted page records and sitemap entries to eligible public login/registration routes. Registration is excluded unless its feature and local license make the route available. Protected, unknown, authenticated, admin, API, billing, support, account, server, reset, and OAuth paths do not receive SEO overrides; admin HTML is explicitly noindex/nofollow.
+- Added `SeoManagerTest` coverage for settings persistence/encryption, page-record CRUD, initial HTML metadata, route exclusions/noindex, sitemap and robots output, validation helpers, JSON-LD/XSS handling, middleware authorization/session/CSRF grouping, endpoint content types, and cache invalidation. The tests are included but were not executable in this workspace.
+- Updated the admin SEO navigation and add-on settings preservation; documentation explains the supported routes, safe configuration, and the absence of external search-engine submission or ranking guarantees.
+
+License setup update
+- The package now defaults to the current Kyven licensing service origin, `https://kyven-license-staging.vercel.app`, and its matching public Ed25519 verification key. The matching public key was fetched from the service's documented public-key endpoint and decodes to 32 raw bytes. Non-empty environment overrides remain available for owner testing/self-hosting.
+- Buyers no longer need to configure license URL/key values in `.env` or run extra Artisan commands; they enter the supplied key in **Administration → Kyven Add-ons** and click **Activate / retry**.
+- This endpoint is the staging deployment, not a production release service. No live customer-key activation was run, so this package update does not claim end-to-end activation or production licensing acceptance.
+
+Checks performed
+- Node `php-parser` 3.7.0 statically parsed 163 PHP files (including the new service, controllers, provider, routes, tests, `verify.php`, and `settings.php`) with zero syntax errors. This is syntax parsing only, not PHP runtime validation.
+- `bash -n install.sh` and `bash -n restore.sh` passed.
+- The SEO Blade template's directive/tag balance and required form fields passed local static checks. The template was not compiled by Laravel or rendered in a live browser.
+- `node --check` passed for the unchanged `public/assets/theme-editor-admin.js`; all existing frontend manifest paths and integrity digests matched. No frontend bundle rebuild was required for this server-side SEO change.
+- The existing frontend verification baseline remains: Node.js v22.24.0 TypeScript check passed; all 15 Jest suites and 82 frontend tests passed by suite; production Webpack 5.105.2 compiled successfully. The combined Jest invocation previously exceeded its 300-second limit, while the per-suite runs passed.
+- The installer/package manifests and SHA-256 inventory were regenerated from the indexed payload. The distributable archive is `Kyven-1.5.2-SEO.zip` (archive root `Kyven/`); ZIP integrity was checked with `unzip -t`. Its archive SHA-256 is recorded in the adjacent `Kyven-1.5.2-SEO.zip.sha256` file outside the archive.
+
+Runtime and verification limits
+- PHP CLI, Composer, and PHPUnit are unavailable here. `verify.php --package`, Laravel boot/route checks, PHP/Laravel tests, migrations, and a target-panel installation were not run. Static parsing does not establish Laravel behavior or database correctness.
+- No Blade compilation, authenticated admin workflow, CSRF request replay, or live browser session was exercised. The included tests should be run against a disposable Kyven 1.5.2 / Pterodactyl 1.15.3 test installation before production deployment.
+- No fresh second-VPS install, external search-engine verification/submission, crawling, indexing, ranking, or result guarantee is claimed. Search engines control whether and how they crawl, index, and display these pages.
+- No Cloudflare DNS write, Google OAuth/Drive upload, queue-worker backup, or real license activation was exercised in this verification pass. The license public-key endpoint was checked only; no customer key was submitted.
+- Google Drive still requires panel OAuth credentials, the exact callback URI, an asynchronous queue worker, scheduler/cron, backup permissions, and a valid Kyven license.
+- `restore.sh` restores files and saved theme settings; it does not reverse database migrations. Existing Kyven add-on tables and additive Egg artwork columns remain after file rollback.
